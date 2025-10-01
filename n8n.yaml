@@ -1,0 +1,21 @@
+# n8n.yaml - Traffic Policies для безопасности
+version: "1"
+on_http_request:
+  # Разрешаем вебхуки от Telegram
+  - expressions:
+      - "req.url.path.contains('/webhook/')"
+    actions:
+      - type: verify-webhook
+        config:
+          provider: telegram  # Для Telegram вебхуков
+          secret: ${TELEGRAM_BOT_TOKEN}
+
+  # Защищаем основной интерфейс - разрешаем только ваш IP
+  - expressions:
+      - "!req.url.path.contains('/webhook/')"
+    actions:
+      - type: restrict-ips
+        config:
+          enforce: true
+          allow:
+            - "${YOUR_IP}/32"  # ← Замените на ваш реальный IP
