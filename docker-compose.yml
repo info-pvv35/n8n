@@ -6,6 +6,7 @@ services:
       POSTGRES_DB: n8n
       POSTGRES_USER: n8n
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      #NODE_TLS_REJECT_UNAUTHORIZED: 0
     volumes:
       - postgres_:/var/lib/postgresql/data
     networks:
@@ -42,6 +43,8 @@ services:
       # Proxy настройки для исходящего трафика через Xray
       HTTP_PROXY: http://host.docker.internal:10801
       HTTPS_PROXY: http://host.docker.internal:10801
+      http_proxy: http://host.docker.internal:10801
+      https_proxy: http://host.docker.internal:10801
       N8N_PROXY_HTTP: http://host.docker.internal:10801
       N8N_PROXY_HTTPS: http://host.docker.internal:10801
       NO_PROXY: localhost,127.0.0.1,postgres,172.0.0.0/8,10.0.0.0/8,192.168.0.0/16
